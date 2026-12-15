@@ -151,3 +151,49 @@
     font-size: $type-size-7;
   }
 }
+
+#back-to-top {
+  position: fixed;
+  right: 0;
+  bottom: 220px;
+  z-index: 21;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #5c6266;
+  color: #fff;
+  cursor: pointer;
+
+  &:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  &::before {
+    content: "";
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border-top: 3px solid currentColor;
+    border-left: 3px solid currentColor;
+    transform: translateY(2px) rotate(45deg);
+  }
+
+  &:hover {
+    background: #3b5998;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+  }
+
+  @media (max-width: 48em) {
+    bottom: 2rem;
+    bottom: unquote("max(2rem, env(safe-area-inset-bottom))");
+    width: 44px;
+    height: 44px;
+  }
+}
